@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "puml/**"
+      - "scripts/docgen-readme.js"
       - ".github/workflows/ci-render.yml"
   workflow_dispatch:
 
@@ -14,7 +15,8 @@ jobs:
   render:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Install Java + Graphviz
         run: |
@@ -25,14 +27,23 @@ jobs:
         run: |
           wget -q https://github.com/plantuml/plantuml/releases/latest/download/plantuml.jar -O plantuml.jar
 
-      - name: Render diagrams
+      - name: Render diagrams to docs/
         run: |
           mkdir -p docs
           find puml -name "*.puml" ! -path "puml/styles/*" \
             -exec java -jar plantuml.jar -tsvg -o ../docs {} +
 
-      - name: Commit rendered diagrams
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Generate README from docs/
+        run: |
+          node scripts/docgen-readme.js
+
+      - name: Commit rendered diagrams + README
         uses: EndBug/add-and-commit@v9
         with:
           message: "Render PlantUML diagrams (latest)"
-          add: "docs"
+          add: "docs README.md"
