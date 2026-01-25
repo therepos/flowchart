@@ -1,34 +1,19 @@
 @startuml
-skinparam defaultFontName Arial
-skinparam Shadowing false
-
-' simple, readable shapes
-skinparam ActivityBackgroundColor #EFEFEF
-skinparam ActivityBorderColor #777777
-skinparam ActivityBorderThickness 1
-skinparam ActivityRoundCorner 20
-
-left to right direction
-
+|Requester|
 start
+:Raise request;
+#LightGreen:Approval for Requirement (AOR);
+:Submit AOR to Procurement Officer;
 
-:Asset Identified for Disposal;
+|Procurement Officer|
+#LightGreen:Approval for Purchase (AFP);
+:Compare AOR with AFP;
 
-:Prepare Asset Disposal Form; as P1
-:Admin Manager Sign-off\n(Evidence of takeover); as A1
-:Finance Manager Sign-off\n(Update Fixed Assets Register); as F1
+if (Proceed?) then (Yes)
+  :Proceed with purchase;
+else (No)
+  :Do not proceed;
+endif
 
 stop
-
-' show document once, with flow arrows
-note right of P1
-Document produced:
-- Asset Disposal Form
-end note
-
-note right of F1
-Record updated:
-- Fixed Assets Register (FAR)
-end note
-
 @enduml
