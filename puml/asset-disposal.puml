@@ -2,18 +2,27 @@
 skinparam defaultFontName Arial
 skinparam Shadowing false
 skinparam swimlaneOrientation vertical
-hide stereotype
+
+' Grey rounded activities like the sample
+skinparam ActivityBackgroundColor #EFEFEF
+skinparam ActivityBorderColor #777777
+skinparam ActivityBorderThickness 1
+skinparam ActivityRoundCorner 20
 
 |Operations|
 start
-:Asset Identified for Disposal;
-:Asset Disposal Form; <<DOC>>
+:Asset Identified for Disposal; as OP1
+:Asset Disposal Form; as OP2
 
 |Admin Manager|
-:Sign-off (Asset Takeover);
+:Sign-off (Asset Takeover); as AD1
 
 |Finance Manager|
-:Sign-off (Update FAR);
-:Fixed Assets Register; <<DOC>>
+:Sign-off (Update FAR); as FI1
+:Fixed Assets Register; as FI2
 stop
+
+' Cross-lane connectors (to create the long horizontal lines)
+OP2 --> AD1
+AD1 --> FI1
 @enduml
