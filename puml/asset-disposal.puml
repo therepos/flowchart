@@ -4,13 +4,20 @@ skinparam defaultFontName Arial
 |Operations|
 start
 :Asset Identified for Disposal;
-:Asset Disposal Form <<document>>;
+
+document "Asset Disposal Form" as D1
 
 |Admin Manager|
-:Sign-off (Asset Takeover);
+:Sign-off (Asset Takeover) as A1
 
 |Finance Manager|
-:Sign-off (Update FAR);
-:Fixed Assets Register <<document>>;
+:Sign-off (Update FAR) as F1
+document "Fixed Assets Register" as D2
 stop
+
+' Flow
+:Asset Identified for Disposal; --> D1
+D1 --> A1
+A1 --> F1
+F1 --> D2
 @enduml
