@@ -13,108 +13,168 @@
  *
  * Supports: .svg, .png, .jpg, .jpeg, .gif, .webp
  */
-const fs = require("fs");
-const path = require("path");
-const { execFileSync } = require("child_process");
 
-const repoRoot = process.cwd();
-const docsDir = path.join(repoRoot, "docs");
-const readmePath = path.join(repoRoot, "README.md");
-const exts = new Set([".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp"]);
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
 
-function titleFromFilename(file) {
-  const base = path.basename(file, path.extname(file));
-  return base
-    .split(/[-_]+/g)
-    .filter(Boolean)
-    .map((w) => w[0].toUpperCase() + w.slice(1))
-    .join(" ");
+const DOCS_DIR = path.join(process.cwd(), "docs");
+const README_PATH = path.join(process.cwd(), "README.md");
+
+const SUPPORTED = new Set([".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp"]);
+
+function isSupported(file) {
+  return SUPPORTED.has(path.extname(file).toLowerCase());
 }
 
-function gitLastCommitMs(relPosixPath) {
+function safeStat(p) {
   try {
-    const out = execFileSync(
-      "git",
-      ["log", "-1", "--format=%ct", "--", relPosixPath],
-      { cwd: repoRoot, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
-    ).trim();
-    const sec = Number(out);
-    return Number.isFinite(sec) ? sec * 1000 : null;
+    return fs.statSync(p);
   } catch {
     return null;
   }
 }
 
-function buildInventory() {
-  if (!fs.existsSync(docsDir)) return [];
+function gitLastTouchedEpochSeconds(relPathFromCwd) {
+  // Use `git log` for the specific path, no repo-root lookup.
+  // Returns epoch seconds (number) or null if git unavailable/untracked/no commits.
+  try {
+    const out = execFileSync(
+      "git",
+      ["log", "-1", "--format=%ct", "--", relPathFromCwd],
+      { cwd: process.cwd(), stdio: ["ignore", "pipe", "ignore"] }
+    )
+      .toString()
+      .trim();
+
+    if (!out) return null;
+    const n = Number(out);
+    return Number.isFinite(n) ? n : null;
+  } catch {
+    return null;
+  }
+}
+
+function fileEpochSecondsFallback(absPath) {
+  const st = safeStat(absPath);
+  if (!st) return null;
+  return Math.floor(st.mtimeMs / 1000);
+}
+
+function getDiagramMeta(filename) {
+  const abs = path.join(DOCS_DIR, filename);
+  const rel = path.posix.join("docs", filename); // for git + markdown links
+
+  const gitTs = gitLastTouchedEpochSeconds(rel);
+  const fsTs = fileEpochSecondsFallback(abs);
+
+  return {
+    filename,
+    relPath: rel,
+    ext: path.extname(filename).toLowerCase(),
+    touchedAt: gitTs ?? fsTs ?? 0,
+    source: gitTs != null ? "git" : "fs",
+  };
+}
+
+function listDocsImages() {
+  const st = safeStat(DOCS_DIR);
+  if (!st || !st.isDirectory()) return [];
 
   return fs
-    .readdirSync(docsDir, { withFileTypes: true })
-    .filter((d) => d.isFile())
-    .map((d) => d.name)
-    .filter((name) => exts.has(path.extname(name).toLowerCase()))
-    .map((name) => {
-      const full = path.join(docsDir, name);
-      const stat = fs.statSync(full);
-      const ext = path.extname(name).toLowerCase();
-
-      // IMPORTANT: git path should be posix and relative to repoRoot
-      const rel = `docs/${name}`.replaceAll("\\", "/");
-      const commitMs = gitLastCommitMs(rel);
-
-      // sort by commit time when available, else filesystem mtime
-      const sortKeyMs = commitMs ?? stat.mtimeMs;
-
-      return { name, ext, sortKeyMs, cacheKeyMs: sortKeyMs };
+    .readdirSync(DOCS_DIR)
+    .filter((f) => {
+      const abs = path.join(DOCS_DIR, f);
+      const s = safeStat(abs);
+      return s && s.isFile() && isSupported(f);
     })
-    .sort((a, b) => b.sortKeyMs - a.sortKeyMs);
+    .sort((a, b) => a.localeCompare(b));
 }
 
-function pickLatest(images) {
-  if (images.length === 0) return null;
-  // list is already newest-first, so the first SVG found is the newest SVG
-  return images.find((img) => img.ext === ".svg") ?? images[0];
+function pickLatest(diagrams) {
+  if (diagrams.length === 0) return null;
+
+  // Sort by touchedAt desc; tie-breaker: prefer svg; then name asc for stability.
+  const sorted = [...diagrams].sort((a, b) => {
+    if (b.touchedAt !== a.touchedAt) return b.touchedAt - a.touchedAt;
+
+    const aSvg = a.ext === ".svg" ? 1 : 0;
+    const bSvg = b.ext === ".svg" ? 1 : 0;
+    if (bSvg !== aSvg) return bSvg - aSvg;
+
+    return a.filename.localeCompare(b.filename);
+  });
+
+  // If the top isn't an svg, but there exists an svg with the same max timestamp,
+  // choose the svg (matches “prefers newest SVG; otherwise newest supported image”).
+  const maxTs = sorted[0].touchedAt;
+  const svgAtMax = sorted.find((d) => d.touchedAt === maxTs && d.ext === ".svg");
+  return svgAtMax ?? sorted[0];
 }
 
-function writeReadme(images, latest) {
+function mdImage(relPath, alt) {
+  return `![${alt}](${relPath})`;
+}
+
+function mdLink(text, relPath) {
+  return `[${text}](${relPath})`;
+}
+
+function generateReadme(diagramsMeta) {
+  const latest = pickLatest(diagramsMeta);
+
   const lines = [];
-
-  lines.push("## Diagrams", "");
+  lines.push("# Diagrams");
+  lines.push("");
 
   if (!latest) {
-    lines.push("_No diagrams found in docs/_", "");
-  } else {
-    const latestTitle = titleFromFilename(latest.name);
-    const latestHref = `docs/${encodeURI(latest.name)}`;
-    const cacheBust = `?v=${latest.cacheKeyMs}`;
-
-    lines.push(`### Latest: ${latestTitle}`);
-    lines.push(`<img src="${latestHref}${cacheBust}" alt="${latestTitle}" width="700" />`);
+    lines.push("_No diagrams found in `docs/`._");
     lines.push("");
-
-    lines.push("### All diagrams");
-    for (const img of images) {
-      const t = titleFromFilename(img.name);
-      lines.push(`- [${t}](docs/${encodeURI(img.name)})`);
-    }
+  } else {
+    lines.push("## Latest");
+    lines.push("");
+    lines.push(mdImage(latest.relPath, latest.filename));
+    lines.push("");
+    lines.push(
+      `> Latest determined by ${
+        latest.source === "git" ? "git commit time" : "filesystem mtime"
+      }: **${latest.filename}**`
+    );
     lines.push("");
   }
 
-  lines.push("## Resources", "");
-  lines.push("- [PlantUML Playground](https://editor.plantuml.com/uml/)");
-  lines.push("- [Mermaid Playground](https://mermaid.live/)");
+  lines.push("## All diagrams");
   lines.push("");
 
-  fs.writeFileSync(readmePath, lines.join("\n"), "utf8");
+  if (diagramsMeta.length === 0) {
+    lines.push("_None_");
+  } else {
+    for (const d of diagramsMeta.sort((a, b) => a.filename.localeCompare(b.filename))) {
+      lines.push(`- ${mdLink(d.filename, d.relPath)}`);
+    }
+  }
+  lines.push("");
+
+  lines.push("## Resources");
+  lines.push("");
+  lines.push("- PlantUML: https://www.plantuml.com/plantuml/");
+  lines.push("- Mermaid Live Editor: https://mermaid.live/");
+  lines.push("");
+
+  return lines.join("\n");
 }
 
 function main() {
-  const images = buildInventory();
-  const latest = pickLatest(images);
-  writeReadme(images, latest);
+  const files = listDocsImages();
+  const meta = files.map(getDiagramMeta);
 
-  console.log(
-    latest
-      ? `README.md updated. Latest: ${latest.name}. Total: ${images.length}`
-      : "README.md updated (no images)."
-  )
+  const content = generateReadme(meta);
+  fs.writeFileSync(README_PATH, content, "utf8");
+
+  // Small, useful output.
+  const latest = pickLatest(meta);
+  const latestMsg = latest ? `Latest: ${latest.filename}` : "Latest: (none)";
+  console.log(`Wrote README.md (${meta.length} diagram(s)). ${latestMsg}`);
+}
+
+main();
