@@ -5,8 +5,8 @@
 
 ### All diagrams
 - [Reportaudit](docs/reportaudit.svg)
-- [Asset Disposal](docs/asset-disposal.svg)
 - [Asset Condemnation](docs/asset-condemnation.svg)
+- [Asset Disposal](docs/asset-disposal.svg)
 
 ## Resources
 
