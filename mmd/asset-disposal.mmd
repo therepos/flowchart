@@ -1,0 +1,21 @@
+flowchart TD
+  %% Swimlanes
+  subgraph Requester
+    A([Start]) --> B[Raise request]
+    B --> C[Approval for Requirement<br/>(AOR)]
+    C --> D[Submit AOR to Procurement Officer]
+  end
+
+  subgraph Procurement_Officer[Procurement Officer]
+    D --> E[Approval for Purchase<br/>(AOP)]
+    E --> F{Proceed?}
+    F -->|Yes| G[Proceed with purchase]
+    F -->|No| H[Do not proceed]
+  end
+
+  G --> I([Stop])
+  H --> I
+
+  %% Styling
+  classDef approval fill:#ccffcc,stroke:#333;
+  class C,E approval;
