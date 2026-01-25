@@ -1,27 +1,34 @@
 @startuml
 skinparam defaultFontName Arial
 skinparam Shadowing false
-skinparam swimlaneOrientation vertical
 
+' simple, readable shapes
 skinparam ActivityBackgroundColor #EFEFEF
 skinparam ActivityBorderColor #777777
 skinparam ActivityBorderThickness 1
 skinparam ActivityRoundCorner 20
 
-|Operations|
+left to right direction
+
 start
+
 :Asset Identified for Disposal;
-:Asset Disposal Form;
 
-|Admin Manager|
-:Sign-off (Asset Takeover);
+:Prepare Asset Disposal Form; as P1
+:Admin Manager Sign-off\n(Evidence of takeover); as A1
+:Finance Manager Sign-off\n(Update Fixed Assets Register); as F1
 
-|Finance Manager|
-:Sign-off (Update FAR);
-:Fixed Assets Register;
 stop
 
-' Force the cross-lane horizontal connectors like your example
-:Asset Disposal Form; --> :Sign-off (Asset Takeover);
-:Sign-off (Asset Takeover); --> :Sign-off (Update FAR);
+' show document once, with flow arrows
+note right of P1
+Document produced:
+- Asset Disposal Form
+end note
+
+note right of F1
+Record updated:
+- Fixed Assets Register (FAR)
+end note
+
 @enduml
