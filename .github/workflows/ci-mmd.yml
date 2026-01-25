@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "mmd/**/*.mmd"
+      - "puppeteer-config.json"
       - ".github/workflows/ci-mmd.yml"
   workflow_dispatch:
 
@@ -31,7 +32,8 @@ jobs:
             base="$(basename "${f%.mmd}")"
             out="docs/${base}.svg"
             echo "Rendering $f -> $out"
-            mmdc -i "$f" -o "$out" -b transparent --no-sandbox
+            mmdc -i "$f" -o "$out" -b transparent \
+              --puppeteerConfigFile puppeteer-config.json
           done
 
       - name: Commit generated diagrams
