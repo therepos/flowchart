@@ -13,12 +13,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Render to SVG
-        uses: plantuml/plantuml-action@v1
+      - name: Render PlantUML
+        uses: timofey/plantuml-action@v1
         with:
-          args: -tsvg -o ../out puml/*.puml
+          args: -tsvg puml/*.puml
 
-      - name: Commit outputs
+      - name: Commit diagrams
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Render PlantUML diagrams"
