@@ -5,7 +5,7 @@ on:
     paths:
       - "puml/**"
       - "scripts/docgen-readme.js"
-      - ".github/workflows/ci-render.yml"
+      - ".github/workflows/ci-puml.yml"
   workflow_dispatch:
 
 permissions:

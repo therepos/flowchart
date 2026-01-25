@@ -1,0 +1,5 @@
+flowchart TD
+  A[Request submitted] --> B{Approved?}
+  B -->|Yes| C[Process request]
+  B -->|No| D[Reject request]
+  C --> E[Archive]
