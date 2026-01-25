@@ -20,8 +20,8 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install mermaid-cli
-        run: npm i -g @mermaid-js/mermaid-cli
+      - name: Install Mermaid CLI
+        run: npm install -g @mermaid-js/mermaid-cli
 
       - name: Render mmd -> docs (SVG)
         run: |
@@ -31,10 +31,10 @@ jobs:
             base="$(basename "${f%.mmd}")"
             out="docs/${base}.svg"
             echo "Rendering $f -> $out"
-            mmdc -i "$f" -o "$out" -b transparent
+            mmdc -i "$f" -o "$out" -b transparent --no-sandbox
           done
 
-      - name: Commit updated SVGs
+      - name: Commit generated diagrams
         run: |
           if git status --porcelain | grep -q .; then
             git config user.name "therepos"
@@ -43,5 +43,5 @@ jobs:
             git commit -m "Auto-render Mermaid diagrams"
             git push
           else
-            echo "No changes"
+            echo "No changes to commit"
           fi
