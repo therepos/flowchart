@@ -1,16 +1,20 @@
 @startuml
+left to right direction
 skinparam defaultFontName Arial
 
-|Operations|
-start
-:Asset Identified for Disposal;
-:Asset Disposal Form <<document>>;
+rectangle "Operations" {
+  (Asset Identified for Disposal) as A
+  file "Asset Disposal Form" as F
+}
 
-|Admin Manager|
-:Sign-off (Asset Takeover);
+rectangle "Admin Manager" {
+  (Admin Manager Sign-off\n(Asset Takeover)) as B
+}
 
-|Finance Manager|
-:Sign-off (Update FAR);
-:Fixed Assets Register <<document>>;
-stop
+rectangle "Finance Manager" {
+  (Finance Manager Sign-off\n(Update FAR)) as C
+  file "Fixed Assets Register" as R
+}
+
+A --> F --> B --> C --> R
 @enduml
