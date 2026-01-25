@@ -74,7 +74,7 @@ function main() {
   // Resources
   lines.push("## Resources");
   lines.push("");
-  lines.push("- [PlantUML](https://editor.plantuml.com/uml/SoWkIImgAStDuNBAJrBGjLDmpCbCJbMmKiX8pSd9vt98pKi1IW80)");
+  lines.push("- [PlantUML](https://editor.plantuml.com/uml/)");
   lines.push("- [Mermaid](https://mermaid.live/)");
   lines.push("");
 
