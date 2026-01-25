@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
- * README.md:
- * - Shows the most recently modified image in /docs inline
- * - Lists all other images as links
+ * Regenerates README.md from images in /docs.
+ * - Shows the most recently modified image inline
+ * - Lists ALL images (including the latest) as links
+ * Supports: .svg, .png, .jpg, .jpeg, .gif, .webp
  */
 const fs = require("fs");
 const path = require("path");
@@ -14,6 +15,7 @@ const readmePath = path.join(repoRoot, "README.md");
 const exts = new Set([".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp"]);
 
 function titleFromFilename(file) {
+  // asset-disposal.svg -> Asset Disposal
   const base = path.basename(file, path.extname(file));
   return base
     .split(/[-_]+/g)
@@ -51,23 +53,26 @@ function main() {
     return;
   }
 
-// Show latest inline
-const latest = images[0];
-const latestTitle = titleFromFilename(latest.name);
+  const latest = images[0];
+  const latestTitle = titleFromFilename(latest.name);
 
-lines.push(`### Latest: ${latestTitle}`);
-lines.push(`![${latestTitle}](docs/${encodeURI(latest.name)})`);
-lines.push("");
+  // Latest inline
+  lines.push(`### Latest: ${latestTitle}`);
+  lines.push(`![${latestTitle}](docs/${encodeURI(latest.name)})`);
+  lines.push("");
 
-// Full list as links (including latest)
-lines.push("### All diagrams");
-for (const img of images) {
-  const t = titleFromFilename(img.name);
-  lines.push(`- [${t}](docs/${encodeURI(img.name)})`);
+  // Full list as links (including latest)
+  lines.push("### All diagrams");
+  for (const img of images) {
+    const t = titleFromFilename(img.name);
+    lines.push(`- [${t}](docs/${encodeURI(img.name)})`);
+  }
+  lines.push("");
+
+  fs.writeFileSync(readmePath, lines.join("\n").trimEnd() + "\n", "utf8");
+  console.log(
+    `README.md updated. Latest: ${latest.name}. Total: ${images.length}`
+  );
 }
-lines.push("");
-
-fs.writeFileSync(readmePath, lines.join("\n").trimEnd() + "\n", "utf8");
-console.log(`README.md updated with ${images.length} diagram(s).`);
 
 main();
