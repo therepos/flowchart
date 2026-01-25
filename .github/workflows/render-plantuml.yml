@@ -11,23 +11,19 @@ permissions:
   contents: write
 
 jobs:
-  render_plantuml:
+  render:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Render PlantUML files
-        uses: ghcr.io/racklet/render-plantuml-action@v1
-        id: render
+      - name: Render PlantUML to SVG
+        uses: racklet/render-plantuml-action@v1
         with:
           formats: "svg"
           sub-dirs: "puml"
-          skip-dirs: ".git"
-          log-level: "info"
 
       - name: Commit generated diagrams
         uses: EndBug/add-and-commit@v9
         with:
-          add: "${{ steps.render.outputs.rendered-files }}"
           message: "Render PlantUML diagrams"
+          add: "puml/**/*.svg"
