@@ -53,14 +53,18 @@ function main() {
     return;
   }
 
-  const latest = images[0];
-  const latestTitle = titleFromFilename(latest.name);
+  
+// Prefer the latest .svg; if none, fall back to latest of any type
+  const latestSvg = images.find((img) => img.ext === ".svg");
+  const latest = latestSvg ?? images[0];
 
-  // Latest inline
+  const latestTitle = titleFromFilename(latest.name);
+  const latestHref = `docs/${encodeURI(latest.name)}`;
+  const cacheBust = `?v=${latest.mtimeMs}`; // cache-busting query for GitHub CDN
+
+  // Latest inline (SVG preferred)
   lines.push(`### Latest: ${latestTitle}`);
-  lines.push(
-    `<img src="docs/${encodeURI(latest.name)}" alt="${latestTitle}" width="700" />`
-  );
+  lines.push(`<img src="${latestHref}${cacheBust}" alt="${latestTitle}" width="700" />`);
   lines.push("");
 
   // Full list as links (including latest)
