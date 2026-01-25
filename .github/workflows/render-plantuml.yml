@@ -7,18 +7,27 @@ on:
       - ".github/workflows/render-plantuml.yml"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  render:
+  render_plantuml:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Render PlantUML
-        uses: timofey/plantuml-action@v1
+      - name: Render PlantUML files
+        uses: ghcr.io/racklet/render-plantuml-action@v1
+        id: render
         with:
-          args: -tsvg puml/*.puml
+          formats: "svg"
+          sub-dirs: "puml"
+          skip-dirs: ".git"
+          log-level: "info"
 
-      - name: Commit diagrams
-        uses: stefanzweifel/git-auto-commit-action@v5
+      - name: Commit generated diagrams
+        uses: EndBug/add-and-commit@v9
         with:
-          commit_message: "Render PlantUML diagrams"
+          add: "${{ steps.render.outputs.rendered-files }}"
+          message: "Render PlantUML diagrams"
