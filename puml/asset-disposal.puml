@@ -1,0 +1,16 @@
+@startuml
+skinparam defaultFontName Arial
+
+|Operations|
+start
+:Asset Identified for Disposal;
+:Asset Disposal Form; <<document>>
+
+|Admin Manager|
+:Sign-off (Asset Takeover);
+
+|Finance Manager|
+:Sign-off (Update FAR);
+:Fixed Assets Register; <<document>>
+stop
+@enduml
