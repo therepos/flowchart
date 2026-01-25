@@ -58,7 +58,9 @@ function main() {
 
   // Latest inline
   lines.push(`### Latest: ${latestTitle}`);
-  lines.push(`![${latestTitle}](docs/${encodeURI(latest.name)})`);
+  lines.push(
+    `<img src="docs/${encodeURI(latest.name)}" alt="${latestTitle}" width="700" />`
+  );
   lines.push("");
 
   // Full list as links (including latest)
