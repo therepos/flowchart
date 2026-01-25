@@ -45,5 +45,5 @@ jobs:
       - name: Commit rendered diagrams + README
         uses: EndBug/add-and-commit@v9
         with:
-          message: "Render PlantUML diagrams (latest)"
+          message: "Render diagrams"
           add: "docs README.md"
