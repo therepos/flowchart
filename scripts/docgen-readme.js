@@ -69,7 +69,13 @@ function main() {
   }
   lines.push("");
 
-  fs.writeFileSync(readmePath, lines.join("\n").trimEnd() + "\n", "utf8");
+  // Resources
+  lines.push("## Resources");
+  lines.push("");
+  lines.push("- [PlantUML](https://editor.plantuml.com/uml/SoWkIImgAStDuNBAJrBGjLDmpCbCJbMmKiX8pSd9vt98pKi1IW80)");
+  lines.push("");
+
+fs.writeFileSync(readmePath, lines.join("\n").trimEnd() + "\n", "utf8");
   console.log(
     `README.md updated. Latest: ${latest.name}. Total: ${images.length}`
   );
