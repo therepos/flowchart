@@ -2,12 +2,12 @@
 |Requester|
 start
 :Raise request;
-#LightGreen:Approval for Requirement (AOR);
-:Submit AOR to Procurement Officer;
+#LightGreen:Approval for Requirement (<b><color:blue>AOR</color></b>);
+:Submit <b><color:blue>AOR</color></b> to Procurement Officer;
 
 |Procurement Officer|
-#LightGreen:Approval for Purchase (AFP);
-:Compare AOR with AFP;
+#LightGreen:Approval for Purchase (<b><color:maroon>AOP</color></b>);
+:Compare <b><color:blue>AOR</color></b> with <b><color:maroon>AOP</color></b>;
 
 if (Proceed?) then (Yes)
   :Proceed with purchase;
