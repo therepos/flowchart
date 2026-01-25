@@ -31,4 +31,6 @@ jobs:
         uses: EndBug/add-and-commit@v9
         with:
           message: "Render PlantUML diagrams"
-          add: "puml/**/*.svg"
+          add: "puml"
+
+
