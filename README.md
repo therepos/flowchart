@@ -1,12 +1,13 @@
 ## Diagrams
 
-### Latest: Reportaudit
-![Reportaudit](docs/reportaudit.svg)
+### Latest: Asset Disposal
+![Asset Disposal](docs/asset-disposal.svg)
 
-### All diagrams
-- [Reportaudit](docs/reportaudit.svg)
-- [Asset Condemnation](docs/asset-condemnation.svg)
+### Others
 - [Asset Disposal](docs/asset-disposal.svg)
+- [Asset Condemnation](docs/asset-condemnation.svg)
+- [Report Audit](docs/report-audit.svg)
+- [Reportaudit](docs/reportaudit.svg)
 
 ## Resources
 
