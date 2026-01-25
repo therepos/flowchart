@@ -13,16 +13,16 @@ to clear comments;
 |Senior Associate|
 repeat
 :Clear comments in
-<b><color:blue>DR</color></b> and
-<b><color:maroon>RC</color></b>;
+<b><color:blue>DR</color></b>;
 repeat while (Comments cleared?) is (No)
 
 :Send updated <b><color:blue>DR</color></b> 
-back to Manager for re-review;
+to Manager for re-review;
 
 |Manager|
 :Re-review updated <b><color:blue>DR</color></b>;
-:Send <b><color:blue>DR</color></b> to Audit Partner for approval;
+:Send <b><color:blue>DR</color></b> to 
+Audit Partner for approval;
 
 |Audit Partner|
 :Approve <b><color:blue>DR</color></b>;
