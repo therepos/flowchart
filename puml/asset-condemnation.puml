@@ -1,0 +1,17 @@
+@startuml
+title Asset Disposal Process (per asset)
+
+|User|
+start
+: <back:LightGreen><font color="#1E88E5"><b>ADF</b></font> Raise Asset Disposal Form;</back>
+:Pass <font color="#1E88E5"><b>ADF</b></font> to Admin Manager with asset;
+
+|Admin Manager|
+:Receive <font color="#1E88E5"><b>ADF</b></font> and asset;
+
+|Finance Manager|
+:Update disposal records into Fixed Assets Register;
+:Sign off <font color="#1E88E5"><b>ADF</b></font>;
+
+stop
+@enduml
