@@ -1,0 +1,31 @@
+
+@startuml
+title RFP Evaluation and Award Process
+
+|Procurement Officer|
+start
+#LightGreen:Broad Requirement Specifications;
+:Publish RFP;
+:RFP closes;
+
+|Evaluation Committee|
+:Evaluates proposals;
+
+if (Clarifications required?) then (Yes)
+  :Discuss requirements with bidder;
+else (No)
+endif
+  :Evaluates proposals;
+
+#LightGreen:Submits <b><color:blue>evaluation report</color></b> &amp; <b><color:blue>recommendation</color></b>;
+
+|Tender Approving Authority|
+if (Approve recommendation?) then (Yes)
+  #LightGreen:<b><color:green>Award</color></b>;
+  stop
+else (No)
+  :Do not approve (send back / reject);
+  stop
+endif
+
+@enduml
