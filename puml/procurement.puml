@@ -16,7 +16,7 @@ if (Clarifications required?) then (Yes)
   :Discuss requirements with bidder;
 else (No)
 endif
-  :Evaluates proposals;
+  :Evaluates <b>proposals</b>;
 
 #LightGreen:Submits 
 <b>Evaluation Report</b> (<b><color:blue>ER</color></b>);
