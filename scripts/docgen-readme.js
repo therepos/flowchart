@@ -62,7 +62,7 @@ function main() {
   lines.push("");
 
   // Full list as links (including latest)
-  lines.push("### All diagrams");
+  lines.push("### Others");
   for (const img of images) {
     const t = titleFromFilename(img.name);
     lines.push(`- [${t}](docs/${encodeURI(img.name)})`);
