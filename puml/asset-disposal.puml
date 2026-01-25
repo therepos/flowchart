@@ -1,6 +1,8 @@
 @startuml
-left to right direction
+!include styles/audit-style.puml
 skinparam defaultFontName Arial
+
+left to right direction
 
 rectangle "Operations" {
   (Asset Identified for Disposal) as A
@@ -8,11 +10,11 @@ rectangle "Operations" {
 }
 
 rectangle "Admin Manager" {
-  (Admin Manager Sign-off\n(Asset Takeover)) as B
+  (Sign-off\n(Asset Takeover)) as B
 }
 
 rectangle "Finance Manager" {
-  (Finance Manager Sign-off\n(Update FAR)) as C
+  (Sign-off\n(Update FAR)) as C
   file "Fixed Assets Register" as R
 }
 

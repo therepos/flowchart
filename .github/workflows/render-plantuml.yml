@@ -13,24 +13,24 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Install PlantUML
+      - name: Install Java + Graphviz
         run: |
           sudo apt-get update
-          sudo apt-get install -y default-jre graphviz plantuml
+          sudo apt-get install -y default-jre graphviz wget
+
+      - name: Download latest PlantUML
+        run: |
+          wget -q https://github.com/plantuml/plantuml/releases/latest/download/plantuml.jar -O plantuml.jar
 
       - name: Render diagrams
         run: |
-          find puml -name "*.puml" -exec plantuml -tsvg {} +
+          find puml -name "*.puml" -exec java -jar plantuml.jar -tsvg {} +
 
       - name: Commit rendered diagrams
         uses: EndBug/add-and-commit@v9
         with:
-          message: "Render PlantUML diagrams"
+          message: "Render PlantUML diagrams (latest)"
           add: "puml"
-
-
