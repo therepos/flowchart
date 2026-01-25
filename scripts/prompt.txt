@@ -1,1 +1,11 @@
-Convert the process description into a PlantUML activity diagram using swimlanes (|Role|), start and stop, and sequential activities exactly in this syntax style. Treat any form, document, register, or file as a document artifact. On its first appearance, render it as a LightGreen activity showing the full name followed by a unique uppercase abbreviation in parentheses, where the abbreviation is bold and uniquely colored using <b><color:...>ABBR</color></b>. Assign one unique color per document and reuse it consistently. On every subsequent reference, mention only the bold, colored abbreviation without repeating the full name and without green highlighting. Maintain clear top-down flow, correct swimlane ownership, and consistent abbreviations and colors. Output only valid PlantUML code.
+Wait for my process description. 
+Use the following pump format.
+Each role:
+- Use swimlane.
+Each activity: 
+- Action then object. 
+- Keep it concise. 
+Document/file: 
+- Lightgreen first occurrence. 
+- Bold document/file name. 
+- Abbreviate, bold and assign unique color for subsequent reuse.
