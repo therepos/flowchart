@@ -1,13 +1,30 @@
 <style>
-activity {
-  BackgroundColor #FFF2CC
-  LineColor #8B0000
-  LineThickness 1
-  RoundCorner 20
-}
-activity<<DOC>> {
-  BackgroundColor #FFFFFF
+' lane look
+swimlane {
   LineColor #000000
   LineThickness 1
+  FontColor #000000
+  FontSize 18
+}
+
+' normal steps (grey rounded)
+activity {
+  BackgroundColor #EFEFEF
+  LineColor #777777
+  LineThickness 1
+  RoundCorner 20
+  FontColor #333333
+}
+
+' documents (same shape, but you can differentiate)
+activity<<DOC>> {
+  BackgroundColor #EFEFEF
+  LineColor #777777
+  LineThickness 1
+  RoundCorner 20
+  FontColor #333333
 }
 </style>
+
+hide stereotype
+skinparam Shadowing false

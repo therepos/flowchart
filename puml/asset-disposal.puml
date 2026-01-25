@@ -1,23 +1,16 @@
 @startuml
 !include styles/audit-style.puml
-skinparam defaultFontName Arial
-hide stereotype
 
+|Operations|
 start
+:Asset Identified for Disposal;
+:Asset Disposal Form; <<DOC>>
 
-partition "Operations" {
-  :Asset Identified for Disposal;
-  :Asset Disposal Form; <<DOC>>
-}
+|Admin Manager|
+:Sign-off (Asset Takeover);
 
-partition "Admin Manager" {
-  :Sign-off (Asset Takeover);
-}
-
-partition "Finance Manager" {
-  :Sign-off (Update FAR);
-  :Fixed Assets Register; <<DOC>>
-}
-
+|Finance Manager|
+:Sign-off (Update FAR);
+:Fixed Assets Register; <<DOC>>
 stop
 @enduml
