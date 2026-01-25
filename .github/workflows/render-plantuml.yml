@@ -27,7 +27,7 @@ jobs:
 
       - name: Render diagrams
         run: |
-          find puml -name "*.puml" -exec java -jar plantuml.jar -tsvg {} +
+          find puml -name "*.puml" ! -path "puml/styles/*" -exec java -jar plantuml.jar -tsvg {} +
 
       - name: Commit rendered diagrams
         uses: EndBug/add-and-commit@v9

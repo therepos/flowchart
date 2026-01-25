@@ -2,21 +2,21 @@
 !include styles/audit-style.puml
 skinparam defaultFontName Arial
 
-left to right direction
+start
 
-rectangle "Operations" {
-  (Asset Identified for Disposal) as A
+partition "Operations" {
+  :Asset Identified for Disposal;
   file "Asset Disposal Form" as F
 }
 
-rectangle "Admin Manager" {
-  (Sign-off\n(Asset Takeover)) as B
+partition "Admin Manager" {
+  :Sign-off (Asset Takeover);
 }
 
-rectangle "Finance Manager" {
-  (Sign-off\n(Update FAR)) as C
+partition "Finance Manager" {
+  :Sign-off (Update FAR);
   file "Fixed Assets Register" as R
 }
 
-A --> F --> B --> C --> R
+stop
 @enduml
