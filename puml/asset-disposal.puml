@@ -1,25 +1,16 @@
 @startuml
 skinparam defaultFontName Arial
-hide stereotype
-
-' Default activity look
-skinparam ActivityBackgroundColor #FFFFFF
-skinparam ActivityBorderColor #000000
-
-' Document-highlighted activities (stereotype-based)
-skinparam activityBackgroundColor<<Doc>> #FFF2CC
-skinparam activityBorderColor<<Doc>> #333333
 
 |Operations|
 start
 :Asset Identified for Disposal;
-:Asset Disposal Form; <<Doc>>
+:Asset Disposal Form <<document>>;
 
 |Admin Manager|
 :Sign-off (Asset Takeover);
 
 |Finance Manager|
 :Sign-off (Update FAR);
-:Fixed Assets Register; <<Doc>>
+:Fixed Assets Register <<document>>;
 stop
 @enduml
