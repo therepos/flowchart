@@ -1,16 +1,20 @@
-## Diagrams
+# Diagrams
 
-### Latest: Asset Condemnation
-<img src="docs/asset-condemnation.svg?v=1769350422000" alt="Asset Condemnation" width="700" />
+## Latest
 
-### Others
-- [Asset Condemnation](docs/asset-condemnation.svg)
-- [Asset Disposal](docs/asset-disposal.svg)
-- [Example](docs/example.svg)
-- [Procurement](docs/procurement.svg)
-- [Report Audit](docs/report-audit.svg)
+![asset-condemnation.svg](docs/asset-condemnation.svg)
+
+> Latest determined by git commit time: **asset-condemnation.svg**
+
+## All diagrams
+
+- [asset-condemnation.svg](docs/asset-condemnation.svg)
+- [asset-disposal.svg](docs/asset-disposal.svg)
+- [example.svg](docs/example.svg)
+- [procurement.svg](docs/procurement.svg)
+- [report-audit.svg](docs/report-audit.svg)
 
 ## Resources
 
-- [PlantUML](https://editor.plantuml.com/uml/)
-- [Mermaid](https://mermaid.live/)
+- PlantUML: https://www.plantuml.com/plantuml/
+- Mermaid Live Editor: https://mermaid.live/
