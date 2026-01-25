@@ -1,0 +1,39 @@
+name: Generate README
+
+on:
+  push:
+    paths:
+      - "docs/**"
+      - "scripts/docgen-readme.js"
+      - ".github/workflows/ci-readme.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Generate README
+        run: node scripts/docgen-readme.js
+
+      - name: Commit & push if changed
+        run: |
+          if git diff --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "therepos"
+          git config user.email "therepos@users.noreply.github.com"
+          git add README.md
+          git commit -m "Auto-generate documentation"
+          git push

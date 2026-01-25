@@ -1,3 +1,3 @@
 ## Diagrams
 ### Asset Disposal
-![Asset Disposal](puml/asset-disposal.svg)
+![Asset Disposal](docs/asset-disposal.svg)

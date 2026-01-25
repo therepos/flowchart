@@ -4,7 +4,7 @@ on:
   push:
     paths:
       - "puml/**"
-      - ".github/workflows/render-plantuml.yml"
+      - ".github/workflows/ci-render.yml"
   workflow_dispatch:
 
 permissions:
@@ -33,4 +33,4 @@ jobs:
         uses: EndBug/add-and-commit@v9
         with:
           message: "Render PlantUML diagrams (latest)"
-          add: "puml"
+          add: "docs"
