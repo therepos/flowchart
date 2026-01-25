@@ -1,5 +1,8 @@
 @startuml
-!include styles/audit-style.puml
+skinparam defaultFontName Arial
+skinparam Shadowing false
+skinparam swimlaneOrientation vertical
+hide stereotype
 
 |Operations|
 start
