@@ -1,29 +1,13 @@
 <style>
-/* Global */
-diagram {
-  BackgroundColor white
-}
-rectangle {
-  LineColor black
-  LineThickness 1
-}
-arrow {
-  LineColor #8B0000
-  LineThickness 1
-}
-
-/* Process steps */
 activity {
   BackgroundColor #FFF2CC
   LineColor #8B0000
   LineThickness 1
   RoundCorner 20
 }
-
-/* Documents (wavy-bottom file symbol) */
-file {
-  BackgroundColor white
-  LineColor black
+activity<<DOC>> {
+  BackgroundColor #FFFFFF
+  LineColor #000000
   LineThickness 1
 }
 </style>

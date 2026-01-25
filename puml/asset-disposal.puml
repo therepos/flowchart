@@ -1,12 +1,13 @@
 @startuml
 !include styles/audit-style.puml
 skinparam defaultFontName Arial
+hide stereotype
 
 start
 
 partition "Operations" {
   :Asset Identified for Disposal;
-  file "Asset Disposal Form" as F
+  :Asset Disposal Form; <<DOC>>
 }
 
 partition "Admin Manager" {
@@ -15,7 +16,7 @@ partition "Admin Manager" {
 
 partition "Finance Manager" {
   :Sign-off (Update FAR);
-  file "Fixed Assets Register" as R
+  :Fixed Assets Register; <<DOC>>
 }
 
 stop
