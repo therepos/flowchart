@@ -2,23 +2,24 @@
 skinparam defaultFontName Arial
 hide stereotype
 
-skinparam activity {
-  BackgroundColor White
-  BorderColor Black
-  BackgroundColor<<Doc>> #FFF2CC
-  BorderColor<<Doc>> #333333
-}
+' Default activity look
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+
+' Document-highlighted activities (stereotype-based)
+skinparam activityBackgroundColor<<Doc>> #FFF2CC
+skinparam activityBorderColor<<Doc>> #333333
 
 |Operations|
 start
 :Asset Identified for Disposal;
-:📄 Asset Disposal Form; <<Doc>>
+:Asset Disposal Form; <<Doc>>
 
 |Admin Manager|
 :Sign-off (Asset Takeover);
 
 |Finance Manager|
 :Sign-off (Update FAR);
-:📄 Fixed Assets Register; <<Doc>>
+:Fixed Assets Register; <<Doc>>
 stop
 @enduml
