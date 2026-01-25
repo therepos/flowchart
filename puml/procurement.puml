@@ -5,7 +5,8 @@ title RFP Evaluation and Award Process
 |Procurement Officer|
 start
 :Specify requirements;
-#LightGreen:Publish <b>Request for Proposal</b> (<b><color:blue>RFP</color></b>);
+#LightGreen:Publish 
+<b>Request for Proposal</b> (<b><color:blue>RFP</color></b>);
 :<b><color:blue>RFP</color></b> closes;
 
 |Evaluation Committee|
@@ -17,14 +18,15 @@ else (No)
 endif
   :Evaluates proposals;
 
-#LightGreen:Submits <b>Evaluation Report</b> (<b><color:blue>ER</color></b>);
+#LightGreen:Submits 
+<b>Evaluation Report</b> (<b><color:blue>ER</color></b>);
 
 |Tender Approving Authority|
 if (Approve recommendation?) then (Yes)
   #LightGreen:<b><color:green>Award</color></b>;
   stop
 else (No)
-  :Do not approve (send back / reject);
+  :Reject;
   stop
 endif
 
