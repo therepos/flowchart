@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Regenerates README.md from images in /docs.
- * Includes .svg, .png, .jpg, .jpeg, .gif, .webp
+ * README.md:
+ * - Shows the most recently modified image in /docs inline
+ * - Lists all other images as links
  */
 const fs = require("fs");
 const path = require("path");
@@ -13,7 +14,6 @@ const readmePath = path.join(repoRoot, "README.md");
 const exts = new Set([".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp"]);
 
 function titleFromFilename(file) {
-  // asset-disposal.svg -> Asset Disposal
   const base = path.basename(file, path.extname(file));
   return base
     .split(/[-_]+/g)
@@ -27,28 +27,53 @@ function main() {
     process.exit(1);
   }
 
-  const files = fs
+  const images = fs
     .readdirSync(docsDir, { withFileTypes: true })
     .filter((d) => d.isFile())
     .map((d) => d.name)
     .filter((f) => exts.has(path.extname(f).toLowerCase()))
-    .sort((a, b) => a.localeCompare(b));
+    .map((name) => {
+      const full = path.join(docsDir, name);
+      const stat = fs.statSync(full);
+      return { name, mtimeMs: stat.mtimeMs };
+    })
+    .sort((a, b) => b.mtimeMs - a.mtimeMs); // newest first
 
   const lines = [];
   lines.push("## Diagrams");
   lines.push("");
 
-  // You can group later by subfolders or naming rules if you want.
-  for (const f of files) {
-    const title = titleFromFilename(f);
-    lines.push(`### ${title}`);
-    lines.push(`![${title}](docs/${encodeURI(f)})`);
+  if (images.length === 0) {
+    lines.push("_No diagrams found in docs/_");
+    lines.push("");
+    fs.writeFileSync(readmePath, lines.join("\n"), "utf8");
+    console.log("README.md updated (no images).");
+    return;
+  }
+
+  const latest = images[0];
+  const latestTitle = titleFromFilename(latest.name);
+
+  // Show latest inline
+  lines.push(`### Latest: ${latestTitle}`);
+  lines.push(`![${latestTitle}](docs/${encodeURI(latest.name)})`);
+  lines.push("");
+
+  // Rest as links
+  const rest = images.slice(1);
+  if (rest.length) {
+    lines.push("### Other diagrams");
+    for (const img of rest) {
+      const t = titleFromFilename(img.name);
+      lines.push(`- [${t}](docs/${encodeURI(img.name)})`);
+    }
     lines.push("");
   }
 
-  const out = lines.join("\n").trimEnd() + "\n";
-  fs.writeFileSync(readmePath, out, "utf8");
-  console.log(`README.md updated with ${files.length} image(s).`);
+  fs.writeFileSync(readmePath, lines.join("\n").trimEnd() + "\n", "utf8");
+  console.log(
+    `README.md updated. Latest: ${latest.name}. Others: ${rest.length}`
+  );
 }
 
 main();
