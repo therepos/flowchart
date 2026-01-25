@@ -51,29 +51,23 @@ function main() {
     return;
   }
 
-  const latest = images[0];
-  const latestTitle = titleFromFilename(latest.name);
+// Show latest inline
+const latest = images[0];
+const latestTitle = titleFromFilename(latest.name);
 
-  // Show latest inline
-  lines.push(`### Latest: ${latestTitle}`);
-  lines.push(`![${latestTitle}](docs/${encodeURI(latest.name)})`);
-  lines.push("");
+lines.push(`### Latest: ${latestTitle}`);
+lines.push(`![${latestTitle}](docs/${encodeURI(latest.name)})`);
+lines.push("");
 
-  // Rest as links
-  const rest = images.slice(1);
-  if (rest.length) {
-    lines.push("### Other diagrams");
-    for (const img of rest) {
-      const t = titleFromFilename(img.name);
-      lines.push(`- [${t}](docs/${encodeURI(img.name)})`);
-    }
-    lines.push("");
-  }
-
-  fs.writeFileSync(readmePath, lines.join("\n").trimEnd() + "\n", "utf8");
-  console.log(
-    `README.md updated. Latest: ${latest.name}. Others: ${rest.length}`
-  );
+// Full list as links (including latest)
+lines.push("### All diagrams");
+for (const img of images) {
+  const t = titleFromFilename(img.name);
+  lines.push(`- [${t}](docs/${encodeURI(img.name)})`);
 }
+lines.push("");
+
+fs.writeFileSync(readmePath, lines.join("\n").trimEnd() + "\n", "utf8");
+console.log(`README.md updated with ${images.length} diagram(s).`);
 
 main();
