@@ -1,13 +1,7 @@
 #!/usr/bin/env node
-/**
- * Regenerates README.md from images in /docs.
- * - Shows the most recently modified image inline
- * - Prefers the most recently modified .svg for inline display (if any)
- * - Lists ALL images (including the latest) as links
- * Supports: .svg, .png, .jpg, .jpeg, .gif, .webp
- */
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 
 const repoRoot = process.cwd();
 const docsDir = path.join(repoRoot, "docs");
@@ -21,6 +15,23 @@ function titleFromFilename(file) {
     .split(/[-_]+/g)
     .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w))
     .join(" ");
+}
+
+// returns unix seconds (number) or null
+function gitLastCommitUnixSeconds(relPath) {
+  try {
+    // %ct = committer date, unix timestamp (seconds)
+    const out = execFileSync("git", ["log", "-1", "--format=%ct", "--", relPath], {
+      cwd: repoRoot,
+      stdio: ["ignore", "pipe", "ignore"],
+      encoding: "utf8",
+    }).trim();
+    if (!out) return null;
+    const n = Number(out);
+    return Number.isFinite(n) ? n : null;
+  } catch {
+    return null;
+  }
 }
 
 function main() {
@@ -38,12 +49,16 @@ function main() {
       const full = path.join(docsDir, name);
       const stat = fs.statSync(full);
       const ext = path.extname(name).toLowerCase();
-      return { name, ext, mtimeMs: stat.mtimeMs };
-    })
-    .sort((a, b) => b.mtimeMs - a.mtimeMs); // newest first
 
-  const lines = [];
-  lines.push("## Diagrams", "");
+      const rel = path.posix.join("docs", name); // git wants forward slashes
+      const commitSec = gitLastCommitUnixSeconds(rel); // seconds
+      const sortKeyMs = (commitSec ?? Math.floor(stat.mtimeMs / 1000)) * 1000;
+
+      return { name, ext, sortKeyMs, mtimeMs: stat.mtimeMs };
+    })
+    .sort((a, b) => b.sortKeyMs - a.sortKeyMs); // newest by git commit time
+
+  const lines = ["## Diagrams", ""];
 
   if (images.length === 0) {
     lines.push("_No diagrams found in docs/_", "");
@@ -52,19 +67,19 @@ function main() {
     return;
   }
 
-  // Prefer the newest .svg; if none, fall back to newest of any type
+  // Prefer newest SVG by *commit time* (since list already sorted by sortKeyMs)
   const latestSvg = images.find((img) => img.ext === ".svg");
   const latest = latestSvg ?? images[0];
 
   const latestTitle = titleFromFilename(latest.name);
   const latestHref = `docs/${encodeURI(latest.name)}`;
-  const cacheBust = `?v=${latest.mtimeMs}`;
+
+  // Cache-bust with commit-based key (more stable than mtime)
+  const cacheBust = `?v=${latest.sortKeyMs}`;
 
   lines.push(`### Latest: ${latestTitle}`);
-  lines.push(
-    `<img src="${latestHref}${cacheBust}" alt="${latestTitle}" width="700" />`,
-    ""
-  );
+  lines.push(`<img src="${latestHref}${cacheBust}" alt="${latestTitle}" width="700" />`);
+  lines.push("");
 
   lines.push("### Others");
   for (const img of images) {
