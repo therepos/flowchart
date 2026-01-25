@@ -2,6 +2,7 @@
 /**
  * Regenerates README.md from images in /docs.
  * - Shows the most recently modified image inline
+ * - Prefers the most recently modified .svg for inline display (if any)
  * - Lists ALL images (including the latest) as links
  * Supports: .svg, .png, .jpg, .jpeg, .gif, .webp
  */
@@ -15,7 +16,6 @@ const readmePath = path.join(repoRoot, "README.md");
 const exts = new Set([".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp"]);
 
 function titleFromFilename(file) {
-  // asset-disposal.svg -> Asset Disposal
   const base = path.basename(file, path.extname(file));
   return base
     .split(/[-_]+/g)
@@ -37,37 +37,35 @@ function main() {
     .map((name) => {
       const full = path.join(docsDir, name);
       const stat = fs.statSync(full);
-      return { name, mtimeMs: stat.mtimeMs };
+      const ext = path.extname(name).toLowerCase();
+      return { name, ext, mtimeMs: stat.mtimeMs };
     })
     .sort((a, b) => b.mtimeMs - a.mtimeMs); // newest first
 
   const lines = [];
-  lines.push("## Diagrams");
-  lines.push("");
+  lines.push("## Diagrams", "");
 
   if (images.length === 0) {
-    lines.push("_No diagrams found in docs/_");
-    lines.push("");
+    lines.push("_No diagrams found in docs/_", "");
     fs.writeFileSync(readmePath, lines.join("\n"), "utf8");
     console.log("README.md updated (no images).");
     return;
   }
 
-  
-// Prefer the latest .svg; if none, fall back to latest of any type
+  // Prefer the newest .svg; if none, fall back to newest of any type
   const latestSvg = images.find((img) => img.ext === ".svg");
   const latest = latestSvg ?? images[0];
 
   const latestTitle = titleFromFilename(latest.name);
   const latestHref = `docs/${encodeURI(latest.name)}`;
-  const cacheBust = `?v=${latest.mtimeMs}`; // cache-busting query for GitHub CDN
+  const cacheBust = `?v=${latest.mtimeMs}`;
 
-  // Latest inline (SVG preferred)
   lines.push(`### Latest: ${latestTitle}`);
-  lines.push(`<img src="${latestHref}${cacheBust}" alt="${latestTitle}" width="700" />`);
-  lines.push("");
+  lines.push(
+    `<img src="${latestHref}${cacheBust}" alt="${latestTitle}" width="700" />`,
+    ""
+  );
 
-  // Full list as links (including latest)
   lines.push("### Others");
   for (const img of images) {
     const t = titleFromFilename(img.name);
@@ -75,17 +73,12 @@ function main() {
   }
   lines.push("");
 
-  // Resources
-  lines.push("## Resources");
-  lines.push("");
+  lines.push("## Resources", "");
   lines.push("- [PlantUML](https://editor.plantuml.com/uml/)");
-  lines.push("- [Mermaid](https://mermaid.live/)");
-  lines.push("");
+  lines.push("- [Mermaid](https://mermaid.live/)", "");
 
-fs.writeFileSync(readmePath, lines.join("\n").trimEnd() + "\n", "utf8");
-  console.log(
-    `README.md updated. Latest: ${latest.name}. Total: ${images.length}`
-  );
+  fs.writeFileSync(readmePath, lines.join("\n").trimEnd() + "\n", "utf8");
+  console.log(`README.md updated. Latest: ${latest.name}. Total: ${images.length}`);
 }
 
 main();
