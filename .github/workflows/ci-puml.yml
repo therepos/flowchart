@@ -4,7 +4,6 @@ on:
   push:
     paths:
       - "puml/**"
-      - "scripts/docgen-readme.js"
       - ".github/workflows/ci-puml.yml"
   workflow_dispatch:
 
@@ -38,12 +37,8 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Generate README from docs/
-        run: |
-          node scripts/docgen-readme.js
-
-      - name: Commit rendered diagrams + README
+      - name: Commit rendered diagrams
         uses: EndBug/add-and-commit@v9
         with:
           message: "Render diagrams"
-          add: "docs README.md"
+          add: "docs"

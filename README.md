@@ -1,20 +1,35 @@
-# Diagrams
+## Usage
 
-## Latest
+Process flowcharts written as text; GitHub draws each one as a picture in `docs` on every change.
 
-![asset-condemnation.svg](docs/asset-condemnation.svg)
+## Structure
 
-> Latest determined by git commit time: **asset-condemnation.svg**
+```
+flowchart
+├── .github
+│   └── workflows
+│       ├── ci-puml.yml
+│       └── ci-mmd.yml
+├── puml
+├── mmd
+├── docs
+├── scripts
+│   └── prompt.txt
+└── puppeteer-config.json
+```
 
-## All diagrams
+- **ci-puml.yml** - draws every PlantUML file again when one changes.
+- **ci-mmd.yml** - draws every Mermaid file again when one changes.
+- **puml** - PlantUML sources, one process per file.
+- **mmd** - Mermaid sources.
+- **docs** - the drawn pictures, named after their source. Never edit here: the next run overwrites them.
+- **prompt.txt** - the instructions to paste into a chat so a described process comes back in the house style.
 
-- [asset-condemnation.svg](docs/asset-condemnation.svg)
-- [asset-disposal.svg](docs/asset-disposal.svg)
-- [example.svg](docs/example.svg)
-- [procurement.svg](docs/procurement.svg)
-- [report-audit.svg](docs/report-audit.svg)
+## References
+
+- [Diagrams](docs)
 
 ## Resources
 
-- PlantUML: https://www.plantuml.com/plantuml/
-- Mermaid Live Editor: https://mermaid.live/
+- [PlantUML](https://www.plantuml.com/plantuml/)
+- [Mermaid Live Editor](https://mermaid.live/)

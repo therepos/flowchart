@@ -48,12 +48,8 @@ jobs:
             echo "No changes to commit"
           fi
 
-      - name: Generate README from docs/
-        run: |
-          node scripts/docgen-readme.js
-
-      - name: Commit rendered diagrams + README
+      - name: Commit rendered diagrams
         uses: EndBug/add-and-commit@v9
         with:
           message: "Render diagrams"
-          add: "docs README.md"          
+          add: "docs"          
